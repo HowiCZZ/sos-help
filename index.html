@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS Help 紧急求助</title>
+<style>
+  body { font: 22px Arial; max-width: 480px; margin: auto; padding: 12px; text-align: center; }
+  a, button { display: block; width: 100%; box-sizing: border-box; margin: 12px 0;
+              padding: 22px; border-radius: 14px; border: 0; font-size: 24px;
+              color: #fff; text-decoration: none; }
+</style>
+<h1>SOS Help 紧急求助</h1>
+<a href="tel:999" style="background:#cf222e">🚑 Emergency 紧急 999</a>
+<a href="tel:997" style="background:#bc4c00">🛑 Scam 诈骗 997</a>
+<a id="family" style="background:#1a7f37" hidden>👨‍👩‍👧 Call family 打给家人</a>
+<button id="set" style="background:#57606a">⚙️ Set family number 设置号码</button>
+<script>
+const family = document.getElementById("family");
+
+function show() {
+  const number = localStorage.getItem("family");
+  family.hidden = !number;
+  family.href = "tel:" + number;
+}
+
+document.getElementById("set").onclick = () => {
+  const number = prompt("Family phone number 家人电话号码");
+  if (number === null) return;
+  localStorage.setItem("family", number.replace(/[^\d+]/g, ""));
+  show();
+};
+
+show();
+</script>
